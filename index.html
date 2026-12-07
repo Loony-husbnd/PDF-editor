@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 편집기</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">PDF 편집기</div>
+  <button id="btn-open" class="primary">PDF 열기</button>
+  <input id="file-pdf" type="file" accept="application/pdf" hidden>
+  <span class="sep"></span>
+  <button id="btn-undo" title="실행 취소 (Ctrl+Z)" disabled>↶ 취소</button>
+  <button id="btn-redo" title="다시 실행 (Ctrl+Shift+Z)" disabled>↷ 다시</button>
+  <span class="sep"></span>
+  <button id="btn-zoom-out" title="축소">－</button>
+  <span id="zoom-label">100%</span>
+  <button id="btn-zoom-in" title="확대">＋</button>
+  <span class="sep"></span>
+  <button id="btn-fonts">글꼴 관리</button>
+  <span class="grow"></span>
+  <span id="file-name"></span>
+  <button id="btn-save" class="primary" disabled>PDF 저장</button>
+</header>
+
+<nav id="toolbar">
+  <button class="tool active" data-tool="select" title="선택 / 글자 수정 (V)">↖ 선택·글자 수정</button>
+  <button class="tool" data-tool="text" title="텍스트 상자 추가 (T)">T 텍스트 상자</button>
+  <button class="tool" data-tool="image" title="이미지 추가 (I)">🖼 이미지</button>
+  <button class="tool" data-tool="rect" title="사각형 (R)">▭ 사각형</button>
+  <button class="tool" data-tool="ellipse" title="타원 (E)">◯ 타원</button>
+  <button class="tool" data-tool="line" title="선 (L)">／ 선</button>
+  <button class="tool" data-tool="highlight" title="형광펜 (H)">🖍 형광펜</button>
+  <button class="tool" data-tool="pen" title="자유 그리기 (P)">✎ 그리기</button>
+  <input id="file-img" type="file" accept="image/*" hidden>
+  <span class="grow"></span>
+  <span id="hint"></span>
+</nav>
+
+<main id="layout">
+  <aside id="sidebar">
+    <div class="side-title">페이지</div>
+    <div id="thumbs"></div>
+  </aside>
+
+  <section id="viewer">
+    <div id="empty">
+      <div class="empty-box">
+        <h2>텍스트가 들어간 PDF를 올려 주세요</h2>
+        <p>파일은 브라우저 안에서만 처리되며 어디에도 전송되지 않습니다.</p>
+        <button id="btn-open2" class="primary big">PDF 파일 선택</button>
+        <p class="small">또는 이 영역에 파일을 끌어다 놓으세요.</p>
+      </div>
+    </div>
+    <div id="pages"></div>
+  </section>
+
+  <aside id="props">
+    <div class="side-title">속성</div>
+    <div id="props-body"><p class="muted">개체를 선택하면 속성이 여기에 표시됩니다.</p></div>
+  </aside>
+</main>
+
+<div id="fonts-dialog" class="dialog" hidden>
+  <div class="dialog-box">
+    <div class="dialog-head"><b>글꼴 관리</b><button id="fonts-close">닫기</button></div>
+    <div class="dialog-body">
+      <p class="muted">PDF에 내장된 글꼴은 사용된 글자만 담고 있어, 원본 글꼴로 새 글자를 쓰려면 같은 글꼴의 TTF/OTF 파일이 필요합니다.
+        아래 목록에서 원본 글꼴마다 파일을 올려 두면 수정한 글자가 그 글꼴로 저장됩니다. 올리지 않은 글꼴은 내장 Noto Sans KR로 대체됩니다.</p>
+      <h4>이 문서에서 감지된 글꼴</h4>
+      <div id="doc-fonts"></div>
+      <h4>직접 추가한 글꼴</h4>
+      <div id="user-fonts"></div>
+      <button id="btn-add-font">＋ 글꼴 파일 추가 (TTF/OTF)</button>
+      <input id="file-font" type="file" accept=".ttf,.otf" hidden>
+    </div>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/fontkit.umd.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
